@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umar Farooq | Modern Architectural Builder &amp; Consultation</title>
+  <!-- Google Fonts for Architectural Display & Clean Body Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS CUSTOM PROPERTIES & DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg-primary: #0b0e14;
+      --bg-secondary: #121722;
+      --bg-elevated: #181f2e;
+      --bg-glass: rgba(11, 14, 20, 0.78);
+      --accent-brass: #d4a359;
+      --accent-brass-light: #ecc586;
+      --accent-brass-dark: #9f7332;
+      --accent-glow: rgba(212, 163, 89, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-brass: rgba(212, 163, 89, 0.35);
+      --grid-line: rgba(212, 163, 89, 0.045);
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --transition-smooth: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-fast: all 0.25s ease;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       3. PURE CSS3 KEYFRAME ANIMATIONS
+       ========================================================================== */
+
+    /* Continuous Blueprint Grid Drift */
+    @keyframes blueprintDrift {
+      0% {
+        background-position: 0px 0px, 0px 0px;
+      }
+      100% {
+        background-position: 60px 60px, 60px 60px;
+      }
+    }
+
+    /* Staggered Hero Slide & Fade Up */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Floating Architectural Geometric Wireframes */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-18px) rotate(3deg);
+      }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(16px) rotate(-3deg);
+      }
+    }
+
+    /* Subtle Rotating Architectural Compass Ring */
+    @keyframes slowSpin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Pulsing Brass Glow Border */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 24px 6px rgba(212, 163, 89, 0.18);
+      }
+    }
+
+    /* Shimmer Sweep across CTA Buttons */
+    @keyframes buttonShimmer {
+      0% {
+        transform: translateX(-120%) skewX(-20deg);
+      }
+      100% {
+        transform: translateX(220%) skewX(-20deg);
+      }
+    }
+
+    /* ==========================================================================
+       4. ARCHITECTURAL BACKGROUND BLUEPRINT CANVAS
+       ========================================================================== */
+    .blueprint-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: blueprintDrift 28s linear infinite;
+    }
+
+    .blueprint-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 25%, transparent 15%, var(--bg-primary) 92%);
+    }
+
+    /* ==========================================================================
+       5. LAYOUT UTILITIES & TYPOGRAPHY
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-padding {
+      padding: 6.5rem 0;
+      position: relative;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+      margin-bottom: 1rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--accent-brass);
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 620px;
+      line-height: 1.7;
+    }
+
+    .text-brass {
+      color: var(--accent-brass);
+    }
+
+    /* ==========================================================================
+       6. BUTTONS WITH SHIMMER & GLOW ANIMATIONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.95rem 1.85rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-brass), var(--accent-brass-dark));
+      color: #0b0e14;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(212, 163, 89, 0.25);
+      animation: pulseGlow 3.5s infinite;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      transform: translateX(-120%) skewX(-20deg);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, var(--accent-brass-light), var(--accent-brass));
+      box-shadow: 0 12px 32px rgba(212, 163, 89, 0.4);
+    }
+
+    .btn-primary:hover::after {
+      animation: buttonShimmer 0.85s ease forwards;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      border-color: var(--border-brass);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 163, 89, 0.12);
+      border-color: var(--accent-brass);
+      color: var(--accent-brass-light);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       7. STICKY GLASSMORPHISM NAVIGATION & PURE CSS MOBILE DRAWER
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+    }
+
+    /* Architectural Brand Mark */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-monogram {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--accent-brass);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent-brass);
+      position: relative;
+      background: rgba(212, 163, 89, 0.08);
+      transition: var(--transition-smooth);
+    }
+
+    .brand:hover .brand-monogram {
+      background: var(--accent-brass);
+      color: var(--bg-primary);
+      transform: rotate(-4deg);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-brass);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      padding: 0.35rem 0;
+      transition: var(--transition-fast);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent-brass);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* CSS-Only Mobile Menu Checkbox Hack */
+    #nav-toggle {
+      display: none;
+    }
+
+    .hamburger-label {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+      cursor: pointer;
+      z-index: 1002;
+    }
+
+    .hamburger-label span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background-color: var(--accent-brass);
+      border-radius: 2px;
+      transition: var(--transition-fast);
+    }
+
+    /* ==========================================================================
+       8. HERO SECTION WITH STAGGERED REVEAL & ARCHITECTURAL GEOMETRY
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 82px);
+      display: flex;
+      align-items: center;
+      padding: 5rem 0 6rem;
+      overflow: hidden;
+    }
+
+    /* Floating Geometric Accents */
+    .geo-accent-1 {
+      position: absolute;
+      top: 10%;
+      right: 6%;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgba(212, 163, 89, 0.22);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .geo-accent-1::before {
+      content: '';
+      position: absolute;
+      inset: 24px;
+      border: 1px dashed rgba(212, 163, 89, 0.35);
+      border-radius: 50%;
+      animation: slowSpin 45s linear infinite;
+    }
+
+    .geo-accent-2 {
+      position: absolute;
+      bottom: 12%;
+      left: -4%;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(212, 163, 89, 0.14);
+      transform: rotate(25deg);
+      pointer-events: none;
+      animation: floatReverse 11s ease-in-out infinite;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Staggered Entrance Animations */
+    .reveal-1 {
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .reveal-2 {
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+
+    .reveal-3 {
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+
+    .reveal-4 {
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    .experience-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 1.15rem;
+      background: rgba(212, 163, 89, 0.1);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-full);
+      margin-bottom: 1.75rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-brass);
+      box-shadow: 0 0 10px var(--accent-brass);
+    }
+
+    .badge-text {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-brass-light);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 5.4vw, 4.45rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span {
+      display: block;
+      background: linear-gradient(90deg, var(--accent-brass-light), var(--accent-brass));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 2.4rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .trust-item svg {
+      color: var(--accent-brass);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Hero Right Column: Pure CSS Architectural Elevation Card */
+    .hero-blueprint-card {
+      background: linear-gradient(160deg, rgba(24, 31, 46, 0.92), rgba(11, 14, 20, 0.96));
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
+      animation: floatSlow 8s ease-in-out infinite;
+    }
+
+    .blueprint-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--accent-brass);
+      border-style: solid;
+    }
+
+    .corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    .blueprint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Pure CSS Architectural Wireframe Illustration */
+    .arch-wireframe-box {
+      height: 230px;
+      border: 1px solid rgba(212, 163, 89, 0.25);
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(circle at 75% 25%, rgba(212, 163, 89, 0.14), transparent 55%),
+        linear-gradient(to right, rgba(212, 163, 89, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 163, 89, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1.5rem 1.5rem 0;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    /* Stylized Modern Villa Silhouette Built with Pure CSS */
+    .villa-structure {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      width: 88%;
+      height: 82%;
+    }
+
+    .villa-wing-left {
+      width: 34%;
+      height: 62%;
+      border: 1.5px solid var(--accent-brass);
+      border-bottom: none;
+      background: rgba(212, 163, 89, 0.06);
+      position: relative;
+    }
+
+    .villa-wing-left::before {
+      content: '';
+      position: absolute;
+      top: 18%;
+      left: 15%;
+      right: 15%;
+      height: 35%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(212, 163, 89, 0.12);
+    }
+
+    .villa-tower-center {
+      width: 40%;
+      height: 92%;
+      border: 1.5px solid var(--accent-brass-light);
+      border-bottom: none;
+      background: linear-gradient(180deg, rgba(212, 163, 89, 0.16), rgba(18, 23, 34, 0.8));
+      position: relative;
+    }
+
+    .villa-tower-center::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -12%;
+      right: -12%;
+      height: 8px;
+      background: var(--accent-brass);
+    }
+
+    .villa-tower-center::after {
+      content: '';
+      position: absolute;
+      top: 16%;
+      left: 18%;
+      right: 18%;
+      bottom: 12%;
+      border-left: 1px solid rgba(212, 163, 89, 0.45);
+      border-right: 1px solid rgba(212, 163, 89, 0.45);
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 22px,
+        rgba(212, 163, 89, 0.3) 22px,
+        rgba(212, 163, 89, 0.3) 24px
+      );
+    }
+
+    .villa-wing-right {
+      width: 26%;
+      height: 48%;
+      border: 1.5px solid var(--accent-brass);
+      border-bottom: none;
+      background: rgba(212, 163, 89, 0.05);
+    }
+
+    .blueprint-stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-brass);
+    }
+
+    .mini-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. TRACK RECORD METRICS BANNER
+       ========================================================================== */
+    .metrics-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 3.75rem 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .metric-card {
+      padding: 1.5rem;
+      border-left: 2px solid var(--accent-brass);
+      background: linear-gradient(90deg, rgba(212, 163, 89, 0.05), transparent);
+      transition: var(--transition-smooth);
+    }
+
+    .metric-card:hover {
+      transform: translateX(6px);
+      background: linear-gradient(90deg, rgba(212, 163, 89, 0.12), transparent);
+    }
+
+    .metric-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .metric-number span {
+      color: var(--accent-brass);
+    }
+
+    .metric-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       10. SERVICES GRID WITH HOVER ELEVATIONS & CORNER ACCENTS
+       ========================================================================== */
+    .section-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 3.75rem;
+      flex-wrap: wrap;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Animated Top Brass Accent Line on Hover */
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-brass), var(--accent-brass-light));
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      background: var(--bg-elevated);
+      border-color: var(--border-brass);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .service-card:hover::before {
+      width: 100%;
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.75rem;
+    }
+
+    .service-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-sm);
+      background: rgba(212, 163, 89, 0.1);
+      border: 1px solid var(--border-brass);
+      display: grid;
+      place-items: center;
+      color: var(--accent-brass);
+      transition: var(--transition-smooth);
+    }
+
+    .service-card:hover .service-icon-box {
+      background: var(--accent-brass);
+      color: var(--bg-primary);
+      transform: scale(1.06);
+    }
+
+    .service-index {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .service-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 1.75rem;
+      line-height: 1.7;
+    }
+
+    .service-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .feature-pill {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .service-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-brass);
+      transition: var(--transition-fast);
+    }
+
+    .service-cta-link span {
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .service-cta-link span {
+      transform: translateX(6px);
+    }
+
+    /* ==========================================================================
+       11. FEATURED PORTFOLIO SHOWCASE (PURE CSS VISUAL CARDS)
+       ========================================================================== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-brass);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    .project-visual {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem;
+    }
+
+    /* Rich Architectural CSS Gradients & Patterns per Project */
+    .visual-villa {
+      background:
+        linear-gradient(180deg, rgba(11, 14, 20, 0.2), rgba(11, 14, 20, 0.88)),
+        repeating-linear-gradient(
+          45deg,
+          rgba(212, 163, 89, 0.08) 0px,
+          rgba(212, 163, 89, 0.08) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        linear-gradient(135deg, #1f293a, #0f141e);
+    }
+
+    .visual-commercial {
+      background:
+        linear-gradient(180deg, rgba(11, 14, 20, 0.2), rgba(11, 14, 20, 0.88)),
+        repeating-linear-gradient(
+          90deg,
+          rgba(212, 163, 89, 0.09) 0px,
+          rgba(212, 163, 89, 0.09) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        linear-gradient(135deg, #24211c, #11151f);
+    }
+
+    .visual-turnkey {
+      background:
+        linear-gradient(180deg, rgba(11, 14, 20, 0.2), rgba(11, 14, 20, 0.88)),
+        radial-gradient(circle at 80% 20%, rgba(212, 163, 89, 0.22), transparent 55%),
+        linear-gradient(135deg, #18222f, #0d1118);
+    }
+
+    .project-tag {
+      align-self: flex-start;
+      background: rgba(11, 14, 20, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-brass);
+      color: var(--accent-brass-light);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+    }
+
+    .project-specs {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+    }
+
+    .project-body {
+      padding: 1.75rem;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .project-summary {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       12. ABOUT UMAR FAROOQ SECTION
+       ========================================================================== */
+    .about-section {
+      background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .founder-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .founder-monogram-emblem {
+      width: 92px;
+      height: 92px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-brass), var(--accent-brass-dark));
+      color: var(--bg-primary);
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 12px 28px rgba(212, 163, 89, 0.3);
+    }
+
+    .founder-quote {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .founder-signature {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .founder-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent-brass-light);
+    }
+
+    .founder-role {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .pillars-list {
+      display: grid;
+      gap: 1.35rem;
+      margin-top: 2rem;
+    }
+
+    .pillar-item {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+    }
+
+    .pillar-item:hover {
+      border-color: var(--border-brass);
+      background: rgba(212, 163, 89, 0.05);
+    }
+
+    .pillar-check {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(212, 163, 89, 0.15);
+      color: var(--accent-brass);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pillar-content h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+      color: var(--text-primary);
+    }
+
+    .pillar-content p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       13. CONSULTATION & LEAD CAPTURE FORM (FLOATING LABELS & CSS :TARGET MODAL)
+       ========================================================================== */
+    .consultation-section {
+      position: relative;
+      background: var(--bg-primary);
+    }
+
+    .consultation-wrapper {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .consultation-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .consultation-steps {
+      margin: 2rem 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-brass);
+      color: var(--accent-brass);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .direct-hotline-box {
+      background: rgba(212, 163, 89, 0.08);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .hotline-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-brass);
+      margin-bottom: 0.35rem;
+    }
+
+    .hotline-number {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Lead Form with Floating Labels & Focus Glow */
+    .lead-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 1.35rem 1rem 0.65rem;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+
+    .form-select {
+      padding-top: 1.35rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--accent-brass) 50%),
+                        linear-gradient(135deg, var(--accent-brass) 50%, transparent 50%);
+      background-position: calc(100% - 20px) calc(50% + 2px), calc(100% - 14px) calc(50% + 2px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .form-textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-label {
+      position: absolute;
+      left: 1rem;
+      top: 1.05rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    /* Floating Label Activation on Focus or Non-Empty Placeholder */
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--accent-brass);
+      box-shadow: 0 0 0 3px rgba(212, 163, 89, 0.16);
+    }
+
+    .form-input:focus ~ .form-label,
+    .form-input:not(:placeholder-shown) ~ .form-label,
+    .form-textarea:focus ~ .form-label,
+    .form-textarea:not(:placeholder-shown) ~ .form-label,
+    .form-select ~ .form-label {
+      top: 0.42rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+    }
+
+    .submit-btn-full {
+      grid-column: 1 / -1;
+      width: 100%;
+      padding: 1.1rem;
+      font-size: 1rem;
+    }
+
+    .form-privacy-note {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       14. PURE CSS :TARGET CONFIRMATION MODAL (ZERO JAVASCRIPT)
+       ========================================================================== */
+    .css-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 12, 0.86);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+
+    .css-modal-overlay:target {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .css-modal-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-brass);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 2.75rem 2.25rem;
+      text-align: center;
+      position: relative;
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .css-modal-overlay:target .css-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-check-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(212, 163, 89, 0.14);
+      border: 2px solid var(--accent-brass);
+      color: var(--accent-brass);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       15. DIRECT CONTACT FOOTER
+       ========================================================================== */
+    .footer {
+      background: #07090d;
+      border-top: 1px solid var(--border-subtle);
+      padding: 4.5rem 0 2.25rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 3rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-top: 1.15rem;
+      max-width: 320px;
+      line-height: 1.7;
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-brass);
+      transform: translateX(4px);
+      display: inline-block;
+    }
+
+    .footer-contact-list {
+      display: grid;
+      gap: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-contact-list strong {
+      color: var(--accent-brass);
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       16. RESPONSIVE BREAKPOINTS (MOBILE, TABLET, DESKTOP)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-grid,
+      .consultation-wrapper {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger-label {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 14, 20, 0.97);
+        backdrop-filter: blur(18px);
+        flex-direction: column;
+        padding: 2rem 1.5rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border-brass);
+        transform: translateY(-130%);
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 999;
+      }
+
+      #nav-toggle:checked ~ .nav-links {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      #nav-toggle:checked ~ .hamburger-label span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+
+      #nav-toggle:checked ~ .hamburger-label span:nth-child(2) {
+        opacity: 0;
+      }
+
+      #nav-toggle:checked ~ .hamburger-label span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .metrics-grid,
+      .lead-form,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .consultation-wrapper {
+        padding: 2rem 1.4rem;
+      }
+
+      .section-padding {
+        padding: 4.5rem 0;
+      }
+
+      .hero-trust-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Architectural Blueprint Grid Canvas -->
+  <div class="blueprint-backdrop" aria-hidden="true"></div>
+  <div class="blueprint-vignette" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHISM NAVIGATION
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Umar Farooq Builders Home">
+        <div class="brand-monogram">UF</div>
+        <div class="brand-text">
+          <span class="brand-name">UMAR FAROOQ</span>
+          <span class="brand-tagline">Builders &amp; Consultants</span>
+        </div>
+      </a>
+
+      <!-- Pure CSS Mobile Toggle -->
+      <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" />
+      <label for="nav-toggle" class="hamburger-label" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#projects" class="nav-link">Track Record</a>
+        <a href="#about" class="nav-link">About Umar</a>
+        <a href="#consultation" class="nav-link">Free Consultation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#consultation" class="btn btn-primary">Book Site Visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <!-- Floating Architectural Geometric Accents -->
+      <div class="geo-accent-1" aria-hidden="true"></div>
+      <div class="geo-accent-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="experience-badge reveal-1">
+            <span class="badge-dot"></span>
+            <span class="badge-text">10+ Years Experience &bull; Led by Umar Farooq</span>
+          </div>
+
+          <h1 class="hero-title reveal-2">
+            Engineering Modern
+            <span>Architectural Landmarks.</span>
+          </h1>
+
+          <p class="hero-description reveal-3">
+            Combining youthful architectural innovation with over a decade of battle-tested structural execution. From luxury custom residences to high-yield commercial complexes, Umar Farooq delivers turnkey precision on schedule and on budget.
+          </p>
+
+          <div class="hero-cta-group reveal-4">
+            <a href="#consultation" class="btn btn-primary">
+              Schedule Free Consultation
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#projects" class="btn btn-outline">
+              Explore Built Projects
+            </a>
+          </div>
+
+          <div class="hero-trust-strip reveal-4">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span>Transparent BOQ Costing</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>10-Year Structural Warranty</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Pure CSS Architectural Elevation Card -->
+        <div class="hero-visual reveal-3">
+          <div class="hero-blueprint-card">
+            <span class="blueprint-corner corner-tl"></span>
+            <span class="blueprint-corner corner-tr"></span>
+            <span class="blueprint-corner corner-bl"></span>
+            <span class="blueprint-corner corner-br"></span>
+
+            <div class="blueprint-header">
+              <span>ELEVATION // SPEC-UF26</span>
+              <span class="text-brass">PRECISION BUILD</span>
+            </div>
+
+            <div class="arch-wireframe-box" aria-hidden="true">
+              <div class="villa-structure">
+                <div class="villa-wing-left"></div>
+                <div class="villa-tower-center"></div>
+                <div class="villa-wing-right"></div>
+              </div>
+            </div>
+
+            <div class="blueprint-stats-row">
+              <div class="mini-stat">
+                <div class="mini-stat-val">10+ Yrs</div>
+                <div class="mini-stat-label">Field Execution Mastery</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val">100%</div>
+                <div class="mini-stat-label">On-Time Handover Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRACK RECORD METRICS STRIP
+         ====================================================================== -->
+    <section class="metrics-section" aria-label="Key Performance Metrics">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-number">10<span>+</span></div>
+          <div class="metric-title">Years of Experience</div>
+          <div class="metric-desc">A decade of hands-on civil engineering &amp; site leadership.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number">100<span>%</span></div>
+          <div class="metric-title">On-Time Delivery</div>
+          <div class="metric-desc">Milestone-driven project schedules with zero hidden delays.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number">85<span>+</span></div>
+          <div class="metric-title">Structures Delivered</div>
+          <div class="metric-desc">Bespoke villas, commercial hubs, and structural remodels.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number">A<span>+</span></div>
+          <div class="metric-title">Architectural Precision</div>
+          <div class="metric-desc">Grade-A materials, seismic compliance &amp; modern aesthetics.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SERVICES GRID
+         ====================================================================== -->
+    <section id="services" class="section-padding">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <span class="section-eyebrow">Core Capabilities</span>
+            <h2 class="section-title">End-to-End Construction &amp; <br />Architectural Excellence</h2>
+          </div>
+          <p class="section-subtitle">
+            Every square foot is engineered for longevity, natural light, and structural integrity under the direct supervision of Umar Farooq.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 01 -->
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                </div>
+                <span class="service-index">01</span>
+              </div>
+              <h3 class="service-title">Residential Construction</h3>
+              <p class="service-desc">
+                Custom luxury residences, modern duplexes, and multi-family homes crafted with high-grade RCC framing, thermal insulation, and refined architectural finishes.
+              </p>
+              <div class="service-features">
+                <span class="feature-pill">Custom Villas</span>
+                <span class="feature-pill">Duplex &amp; Bungalows</span>
+                <span class="feature-pill">Smart Home Ready</span>
+              </div>
+            </div>
+            <a href="#consultation" class="service-cta-link">
+              Request Residential Estimate <span>&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Service 02 -->
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+                    <line x1="9" y1="22" x2="9" y2="2" />
+                    <line x1="15" y1="22" x2="15" y2="2" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                  </svg>
+                </div>
+                <span class="service-index">02</span>
+              </div>
+              <h3 class="service-title">Commercial Complexes</h3>
+              <p class="service-desc">
+                High-ROI retail plazas, corporate office spaces, and showrooms engineered for maximum floor-plate efficiency, modern glass facades, and heavy footfall durability.
+              </p>
+              <div class="service-features">
+                <span class="feature-pill">Retail Plazas</span>
+                <span class="feature-pill">Corporate Offices</span>
+                <span class="feature-pill">Curtain Wall Facades</span>
+              </div>
+            </div>
+            <a href="#consultation" class="service-cta-link">
+              Discuss Commercial Feasibility <span>&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Service 03 -->
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                </div>
+                <span class="service-index">03</span>
+              </div>
+              <h3 class="service-title">Architectural Planning &amp; Turnkey Execution</h3>
+              <p class="service-desc">
+                Single-window accountability from 2D/3D architectural blueprints and municipal approvals to grey-structure execution and bespoke interior handover.
+              </p>
+              <div class="service-features">
+                <span class="feature-pill">3D Elevation &amp; BIM</span>
+                <span class="feature-pill">Structural Engineering</span>
+                <span class="feature-pill">Key-in-Hand Delivery</span>
+              </div>
+            </div>
+            <a href="#consultation" class="service-cta-link">
+              Book Planning Session <span>&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Service 04 -->
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                </div>
+                <span class="service-index">04</span>
+              </div>
+              <h3 class="service-title">Renovation &amp; Structural Remodeling</h3>
+              <p class="service-desc">
+                Transform aging properties into contemporary architectural statements with load-bearing retrofits, vertical floor additions, and complete facade modernization.
+              </p>
+              <div class="service-features">
+                <span class="feature-pill">Facade Uplift</span>
+                <span class="feature-pill">Structural Retrofitting</span>
+                <span class="feature-pill">Space Re-Engineering</span>
+              </div>
+            </div>
+            <a href="#consultation" class="service-cta-link">
+              Schedule Structural Audit <span>&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED PROJECTS & TRACK RECORD SHOWCASE
+         ====================================================================== -->
+    <section id="projects" class="section-padding" style="background: var(--bg-secondary); border-top: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <span class="section-eyebrow">Proven Track Record</span>
+            <h2 class="section-title">Signature Developments</h2>
+          </div>
+          <p class="section-subtitle">
+            A curated snapshot of structural landmarks engineered and delivered with zero compromise on material grade or timeline.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="project-card">
+            <div class="project-visual visual-villa">
+              <span class="project-tag">Turnkey Residence</span>
+              <div class="project-specs">
+                <span>6,400 Sq. Ft.</span>
+                <span>Delivered in 11 Months</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">The Aurelia Cantilever Villa</h3>
+              <p class="project-summary">
+                Double-height contemporary residence featuring cantilevered RCC slabs, warm travertine cladding, and passive solar cooling.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual visual-commercial">
+              <span class="project-tag">Commercial Hub</span>
+              <div class="project-specs">
+                <span>18,500 Sq. Ft.</span>
+                <span>Delivered in 14 Months</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Meridian Trade &amp; Office Center</h3>
+              <p class="project-summary">
+                Four-story commercial complex with column-free retail bays, acoustic double-glazed curtain walls, and basement parking engineering.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual visual-turnkey">
+              <span class="project-tag">Structural Remodel</span>
+              <div class="project-specs">
+                <span>4,800 Sq. Ft.</span>
+                <span>Delivered in 5 Months</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Horizon Courtyard Residence</h3>
+              <p class="project-summary">
+                Complete structural overhaul of a 20-year-old structure into an open-plan modern sanctuary with steel-reinforced spans.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT UMAR FAROOQ SECTION
+         ====================================================================== -->
+    <section id="about" class="section-padding about-section">
+      <div class="container about-grid">
+        <div class="founder-card">
+          <div class="founder-monogram-emblem" aria-hidden="true">UF</div>
+          <blockquote class="founder-quote">
+            &ldquo;Great construction isn&rsquo;t just pouring concrete—it is disciplined engineering, honest material accounting, and respecting the client&rsquo;s timeline as if it were my own home.&rdquo;
+          </blockquote>
+          <div class="founder-signature">
+            <div>
+              <div class="founder-name">Umar Farooq</div>
+              <div class="founder-role">Founder &amp; Principal Builder &bull; 10+ Years Experience</div>
+            </div>
+            <span class="project-tag">Direct Supervision</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-eyebrow">Leadership &amp; Ethos</span>
+          <h2 class="section-title">Modern Engineering Meets 10+ Years of Ground Execution</h2>
+          <p class="section-subtitle">
+            As a young, dynamic builder backed by more than a decade of on-site leadership, Umar Farooq bridges the gap between progressive architectural design and rock-solid civil engineering. Clients work directly with the decision-maker—never lost in layers of middlemen.
+          </p>
+
+          <div class="pillars-list">
+            <div class="pillar-item">
+              <div class="pillar-check" aria-hidden="true">&#10003;</div>
+              <div class="pillar-content">
+                <h4>Itemized, Zero-Surprise Costing</h4>
+                <p>Every steel bar, cement grade, and finishing fixture is documented upfront in a transparent Bill of Quantities.</p>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-check" aria-hidden="true">&#10003;</div>
+              <div class="pillar-content">
+                <h4>Agile, Tech-Enabled Site Tracking</h4>
+                <p>Weekly milestone reports, structural cube-test verifications, and direct WhatsApp &amp; on-site progress walkthroughs.</p>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-check" aria-hidden="true">&#10003;</div>
+              <div class="pillar-content">
+                <h4>Future-Proof Structural Standards</h4>
+                <p>Engineered for seismic resilience, waterproofing longevity, and modern energy efficiency.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONSULTATION & LEAD GENERATION FORM
+         ====================================================================== -->
+    <section id="consultation" class="section-padding consultation-section">
+      <div class="container">
+        <div class="consultation-wrapper">
+          <div class="consultation-info">
+            <div>
+              <span class="section-eyebrow">Start Your Build</span>
+              <h2 class="section-title">Book a 1-on-1 Consultation with Umar Farooq</h2>
+              <p class="section-subtitle" style="font-size: 0.98rem;">
+                Share your plot details or project vision. Receive an initial feasibility review, timeline roadmap, and ballpark construction estimate within 24 hours.
+              </p>
+
+              <div class="consultation-steps">
+                <div class="step-row">
+                  <span class="step-num">01</span>
+                  <span class="step-text">Submit your project scope &amp; plot dimensions</span>
+                </div>
+                <div class="step-row">
+                  <span class="step-num">02</span>
+                  <span class="step-text">Direct strategy call or on-site plot inspection</span>
+                </div>
+                <div class="step-row">
+                  <span class="step-num">03</span>
+                  <span class="step-text">Receive a tailored architectural &amp; BOQ proposal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="direct-hotline-box">
+              <div class="hotline-label">Direct Consultation Desk (Call / WhatsApp)</div>
+              <div class="hotline-number">+91 98260 44190 &bull; Mon&ndash;Sat, 9 AM &ndash; 7 PM</div>
+            </div>
+          </div>
+
+          <!-- Interactive Form Triggering Pure CSS :target Confirmation Modal -->
+          <form class="lead-form" action="#consultation-submitted" method="get">
+            <div class="form-group">
+              <input
+                type="text"
+                id="client-name"
+                name="name"
+                class="form-input"
+                placeholder=" "
+                required
+              />
+              <label for="client-name" class="form-label">Full Name *</label>
+            </div>
+
+            <div class="form-group">
+              <input
+                type="tel"
+                id="client-phone"
+                name="phone"
+                class="form-input"
+                placeholder=" "
+                required
+              />
+              <label for="client-phone" class="form-label">Phone / WhatsApp Number *</label>
+            </div>
+
+            <div class="form-group">
+              <select id="project-type" name="project_type" class="form-select" required>
+                <option value="residential">Residential Villa / Home Construction</option>
+                <option value="commercial">Commercial Complex / Retail Plaza</option>
+                <option value="turnkey">Architectural Planning &amp; Turnkey</option>
+                <option value="renovation">Renovation &amp; Structural Remodeling</option>
+              </select>
+              <label for="project-type" class="form-label">Project Type *</label>
+            </div>
+
+            <div class="form-group">
+              <input
+                type="text"
+                id="plot-budget"
+                name="plot_budget"
+                class="form-input"
+                placeholder=" "
+                required
+              />
+              <label for="plot-budget" class="form-label">Plot Size (Sq.Ft) / Est. Budget *</label>
+            </div>
+
+            <div class="form-group full-width">
+              <textarea
+                id="project-message"
+                name="message"
+                class="form-textarea"
+                placeholder=" "
+              ></textarea>
+              <label for="project-message" class="form-label">Project Location &amp; Requirements (Optional)</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn-full">
+              Request Free Consultation &amp; Cost Estimate &rarr;
+            </button>
+
+            <p class="form-privacy-note">
+              100% confidential consultation. Zero spam—your inquiry goes directly to Umar Farooq&rsquo;s desk.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PURE CSS :TARGET CONFIRMATION MODAL (ZERO JAVASCRIPT)
+       ======================================================================== -->
+  <div id="consultation-submitted" class="css-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="css-modal-card">
+      <div class="modal-check-circle" aria-hidden="true">&#10003;</div>
+      <h3 id="modal-heading" class="modal-title">Consultation Request Logged</h3>
+      <p class="modal-body">
+        Thank you for reaching out to <strong>Umar Farooq Builders &amp; Consultants</strong>. Your project brief has been queued for review, and our engineering desk will connect with you shortly via Phone/WhatsApp.
+      </p>
+      <a href="#consultation" class="btn btn-primary" style="width: 100%;">
+        Return to Page
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DIRECT CONTACT FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <div class="brand-monogram">UF</div>
+            <div class="brand-text">
+              <span class="brand-name">UMAR FAROOQ</span>
+              <span class="brand-tagline">Builders &amp; Consultants</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Precision residential and commercial construction led by Umar Farooq—combining 10+ years of structural mastery with modern architectural vision.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Construction Services</a></li>
+            <li><a href="#projects">Featured Projects</a></li>
+            <li><a href="#about">About Umar Farooq</a></li>
+            <li><a href="#consultation">Book Consultation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Specializations</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Custom Luxury Villas</a></li>
+            <li><a href="#services">Commercial Plazas</a></li>
+            <li><a href="#services">Turnkey Execution</a></li>
+            <li><a href="#services">Structural Remodeling</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Direct Contact</h4>
+          <div class="footer-contact-list">
+            <div>
+              <strong>Principal Builder</strong>
+              Umar Farooq (10+ Years Exp.)
+            </div>
+            <div>
+              <strong>Phone &amp; WhatsApp</strong>
+              +91 98260 44190
+            </div>
+            <div>
+              <strong>Consultation Email</strong>
+              consult@umarfarooqbuilders.com
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Umar Farooq Builders &amp; Consultants. All Rights Reserved.</span>
+        <span>Engineered with Pure HTML5 &amp; CSS3 Architectural Precision.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
